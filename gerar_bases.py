@@ -4,15 +4,15 @@ from datetime import datetime, timedelta
 import os
 
 # Caminho fixo para salvar as bases
-pasta_bases = r"C:\Users\pedro\OneDrive\Área de Trabalho\Migração_de_dados\Bases"
+pasta_bases = r"C:\Users\pedro\OneDrive\Área de Trabalho\validar_bases\Bases"
 os.makedirs(pasta_bases, exist_ok=True)
 
 # Colunas fixas
 colunas = ["PERNR", "ENAME", "ORGEH", "STELL", "BEGDA", "ENDDA"]
 
 # Valores possíveis
-nomes = ["João Silva", "Maria Souza", "Carlos Lima", "Ana Costa", "Pedro Rocha",
-         "Luiza Alves", "Ricardo Gomes", "Paula Mendes", "Fernando Reis", "Carla Nunes"]
+nomes = ["João Silva","João-Silva", "Maria    Souza", "Carlos_Lima", "    Ana Costa", "Pedro Rocha",
+         "Luiza#Alves","Luiza Alves", "Ricardo Gomes    ","Ricardo Gomes", "_Paula_Mendes_","Paula Mendes", "Fernando,Reis","Fernando Reis" "Carla.Nunes"]
 departamentos = ["RH", "TI", "Financeiro", "Jurídico", "Marketing"]
 cargos = ["Analista", "Desenvolvedor", "Coordenador", "Advogada", "Consultora",
           "Gerente", "Assistente", "Estagiário", "Coordenadora"]
@@ -57,4 +57,4 @@ def gerar_bases(qtd_ecc, qtd_hana):
     print(f"✅ Bases ECC ({qtd_ecc} registros) e HANA ({qtd_hana} registros) geradas!")
 
 # Exemplo: ECC com 1500 registros e HANA com 1800 registros
-gerar_bases(10, 10)
+gerar_bases(1000000, 1000000)
